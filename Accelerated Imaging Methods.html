@@ -659,7 +659,12 @@ Note that this can also be used if a constant phase offset is present, and this 
 All of these methods require incorporation of the coil sensitivity profiles, either through measurement, estimation, or incorporation into a model.</p>
 <p>Coil sensitivity profiles can be measured with a coarse resolution (i.e. fast) pre-scan, and signal from the relatively uniform Body RF coil can be used as a reference to estimate the local receive coil element sensitivities.  This is incorporated into the popular “SENSE” method.  This approach will suffer from residual aliasing artifacts if there are mismatches between the measured coil sensitivities and the actual coil sensitivities during the accelerated scan, for example due to motion.</p>
 <p>Methods can also directly estimate or incorporate into the model the coil sensitivity information based on the acquired data.  These “auto-calibrated” methods typically require a fully sampled calibration region in the center of k-space.  This increases the scan time, but are more robust since they estimate the coil sensitivities directly from the data being reconstructed.  This includes the popular “GRAPPA” method.</p>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example 1D k-space undersampling patterns</span>
 
@@ -782,11 +787,17 @@ All of these methods require incorporation of the coil sensitivity profiles, eit
 </pre></div>
 </div>
 </div>
+</details>
 <div class="cell_output docutils container">
 <img alt="_images/2abeb773d66f8ba5c9dbf66a6bb7477bd153a678e98d1a4529e60cd9d6085f83.png" src="_images/2abeb773d66f8ba5c9dbf66a6bb7477bd153a678e98d1a4529e60cd9d6085f83.png" />
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example 2D k-space undersampling patterns</span>
 
@@ -941,6 +952,7 @@ All of these methods require incorporation of the coil sensitivity profiles, eit
 </pre></div>
 </div>
 </div>
+</details>
 <div class="cell_output docutils container">
 <img alt="_images/30ef14c83a2e057769513e00ca457dfd774c7c973e9d227cdf6a369e8bb41117.png" src="_images/30ef14c83a2e057769513e00ca457dfd774c7c973e9d227cdf6a369e8bb41117.png" />
 </div>
