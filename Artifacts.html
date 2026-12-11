@@ -674,8 +674,12 @@ Time-of-flight (entry slice) -->
 <section id="aliasing-in-parallel-imaging">
 <h3>Aliasing in Parallel Imaging<a class="headerlink" href="#aliasing-in-parallel-imaging" title="Permalink to this heading">#</a></h3>
 <p>In parallel imaging, k-space is purposefully undersampled, resulting in aliasing artifacts that are removed by using the coil sensitivities in the image reconstruction (See “Accelerated Imaging Methods” section).  However, failures can lead to residual aliasing artifacts.  These can be the result of  inconsistencies in the coil sensitivity maps, motion, or setting the acceleration factor too high.</p>
-<p><img alt="Axial abdomen image with unresolved aliasing with parallel imaging" src="_images/abdomen_aliasing_parallel-imaging.png" /></p>
-<p><em>Axial abdomen image showing an aliasing artifact (yellow arrows) due to a parallel imaging failure</em></p>
+<figure class="align-default" id="fig-abdomen-aliasing-parallel-imaging">
+<img alt="_images/abdomen_aliasing_parallel-imaging.png" src="_images/abdomen_aliasing_parallel-imaging.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">Axial abdomen image showing an aliasing artifact (yellow arrows) due to a parallel imaging failure</span><a class="headerlink" href="#fig-abdomen-aliasing-parallel-imaging" title="Permalink to this image">#</a></p>
+</figcaption>
+</figure>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -960,7 +964,59 @@ Time-of-flight (entry slice) -->
 <p>The concept of partial volume effects refers to when an imaging voxel contains a mixture of materials, such as different tissues, fat, fluids, or air.  This occurs typically and the boundaries of organs or structures.</p>
 <p>The strongest manifestation of this type of artifact is when then phase of the transverse magnetization, <span class="math notranslate nohighlight">\(M_{XY}\)</span>, varies between these materials and leads to signal loss within a voxel.</p>
 <p>This can occur at boundaries between fat and other tissues, when the TE creates out-of-phase behavior due to the chemical shift difference of fat. This is the same principle used for <span class="xref myst">fat/water imaging</span>. To avoid this, in-phase TEs should be chosen.</p>
+<figure class="align-default" id="fig-fat-water-boundary-artifacts">
+<img alt="_images/fat-water_boundary-artifacts.png" src="_images/fat-water_boundary-artifacts.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Axial abdomen images acquired at in-phase and out-of-phase TEs showing signal loss at boundaries between fat and other tissues</span><a class="headerlink" href="#fig-fat-water-boundary-artifacts" title="Permalink to this image">#</a></p>
+</figcaption>
+</figure>
 <p>This can also occur in Inversion Recovery sequences, where the inversion time results in the longitudinal magnetization, <span class="math notranslate nohighlight">\(M_{Z}\)</span>, being positive for some materials and negative for others.</p>
+<figure class="align-default" id="fig-inversion-recovery-boundary-artifacts">
+<img alt="_images/inversion-recovery_boundary-artifacts.png" src="_images/inversion-recovery_boundary-artifacts.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 4 </span><span class="caption-text">Axial brain images acquired at different inversion times showing signal loss at TI = 600 ms when voxels contain both CSF and white matter.  See simulation below.</span><a class="headerlink" href="#fig-inversion-recovery-boundary-artifacts" title="Permalink to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">TR</span> <span class="o">=</span> <span class="mi">4000</span>  <span class="c1"># ms</span>
+<span class="n">TI</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1200</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>  <span class="c1"># ms, 200 points for smoothness</span>
+<span class="n">TIx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">200</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">1000</span><span class="p">])</span> <span class="c1"># ms, times in above images to highlight boundary artifacts</span>
+<span class="n">T1v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">700</span><span class="p">,</span> <span class="mi">950</span><span class="p">,</span> <span class="mi">3700</span><span class="p">])</span>  <span class="c1"># ms, for white matter, gray matter, and CSF</span>
+<span class="n">T1</span><span class="p">,</span> <span class="n">TI_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">T1v</span><span class="p">,</span> <span class="n">TI</span><span class="p">)</span>
+<span class="n">T1x</span><span class="p">,</span> <span class="n">TIx_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">T1v</span><span class="p">,</span> <span class="n">TIx</span><span class="p">)</span>
+<span class="n">M0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">T1</span><span class="p">)</span>
+<span class="n">M0x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">T1x</span><span class="p">)</span>
+
+<span class="n">S_TI</span> <span class="o">=</span> <span class="n">M0</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">TI_grid</span> <span class="o">/</span> <span class="n">T1</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">TR</span> <span class="o">/</span> <span class="n">T1</span><span class="p">))</span>
+
+<span class="n">S_TIx</span> <span class="o">=</span> <span class="n">M0x</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">TIx_grid</span> <span class="o">/</span> <span class="n">T1x</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">TR</span> <span class="o">/</span> <span class="n">T1x</span><span class="p">))</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">TI</span><span class="p">,</span> <span class="n">S_TI</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">TIx</span><span class="p">,</span> <span class="n">S_TIx</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'signal'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s1">'White Matter'</span><span class="p">,</span> <span class="s1">'Gray Matter'</span><span class="p">,</span> <span class="s1">'CSF'</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Signal versus TI for various T1 values with TR = </span><span class="si">{</span><span class="n">TR</span><span class="si">}</span><span class="s1"> ms'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="_images/538d72fa7cf4f58b55b91d2db56e91b34b340b1ab29338b4249bc60ebb75544e.png" src="_images/538d72fa7cf4f58b55b91d2db56e91b34b340b1ab29338b4249bc60ebb75544e.png" />
+</div>
+</div>
 </section>
 </section>
 
